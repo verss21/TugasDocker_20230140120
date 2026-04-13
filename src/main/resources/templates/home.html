@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MY Website</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f0f0f0; }
+        .container { background: #fff; max-width: 900px; margin: 0 auto; padding: 20px; min-height: 100vh; }
+        h3 { font-size: 15px; font-weight: bold; margin-bottom: 4px; }
+        p { font-size: 13px; margin-bottom: 10px; }
+        a { color: #1a6fc4; text-decoration: none; font-size: 13px; }
+        a:hover { text-decoration: underline; }
+        .table-title { font-weight: bold; font-size: 13px; margin: 16px 0 6px; }
+        table { width: 100%; border-collapse: collapse; }
+        thead tr { background: #1a6fc4; color: #fff; }
+        thead th { padding: 8px 12px; text-align: center; font-weight: normal; font-size: 13px; }
+        tbody tr td { padding: 8px 12px; text-align: center; font-size: 13px; color: #333; border-bottom: 1px solid #ddd; }
+        .logout { margin-top: 16px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h3>MY Website 20230140120</h3>
+    <p>Selamat datang di aplikasi!</p>
+    <a href="/form">+ Input Data Mahasiswa</a>
+
+    <p class="table-title">Data Mahasiswa</p>
+    <table>
+        <thead>
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>NIM</th>
+            <th>Jenis Kelamin</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(listMahasiswa)}">
+            <td colspan="4">Belum ada data</td>
+        </tr>
+        <tr th:each="mhs, i : ${listMahasiswa}">
+            <td th:text="${i.count}"></td>
+            <td th:text="${mhs.nama}"></td>
+            <td th:text="${mhs.nim}"></td>
+            <td th:text="${mhs.jenisKelamin}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="logout">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+</body>
+</html>
